@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenCycle - Vivero Digital Gamificado</title>
+    <link rel="stylesheet" href="./css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- BARRA NAVEGACIÓN SUPERIOR -->
+    <header class="navbar" id="navbar">
+        <div class="logo">
+            <span>🌱 GreenCycle</span>
+        </div>
+        <div class="user-info" id="userInfo" style="display: none;">
+            <span class="user-name" id="userNameDisplay">👤 Cargando...</span>
+            <div class="badge-coins">
+                <span>🪙 Monedas Verdes:</span>
+                <strong id="userCoinsDisplay">0</strong>
+            </div>
+            <button id="btnLogout" class="btn btn-logout" type="button">Cerrar Sesión</button>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- 1. VISTA DE AUTENTICACIÓN (LOGIN / REGISTRO) -->
+        <section id="authSection" class="card auth-card">
+            <div class="auth-tabs">
+                <button id="tabLogin" class="tab-btn active" type="button">Iniciar Sesión</button>
+                <button id="tabRegister" class="tab-btn" type="button">Registrarse</button>
+            </div>
+
+            <!-- Formulario Login -->
+            <form id="formLogin" class="auth-form">
+                <h2>Bienvenido a GreenCycle</h2>
+                <div class="form-group">
+                    <label for="loginEmail">Correo Electrónico</label>
+                    <input type="email" id="loginEmail" placeholder="tu@correo.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Contraseña</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Ingresar</button>
+            </form>
+
+            <!-- Formulario Registro -->
+            <form id="formRegister" class="auth-form hidden">
+                <h2>Crea tu Cuenta</h2>
+                <div class="form-group">
+                    <label for="regName">Nombre Completo</label>
+                    <input type="text" id="regName" placeholder="Ej: Sebas Vasquez" required>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Correo Electrónico</label>
+                    <input type="email" id="regEmail" placeholder="tu@correo.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Contraseña</label>
+                    <input type="password" id="regPassword" placeholder="Mínimo 8 caracteres" required>
+                </div>
+                <button type="submit" class="btn btn-success btn-block">Registrarse</button>
+            </form>
+
+            <div id="authAlert" class="alert hidden"></div>
+        </section>
+
+
+        <!-- 2. VISTA PRINCIPAL DASHBOARD (VIVERO, TIENDA E INVENTARIO) -->
+        <div id="dashboardSection" class="dashboard-grid hidden">
+
+            <!-- COLUMNA IZQUIERDA: VIVERO DIGITAL DE ÁRBOLES -->
+            <section class="card nursery-card">
+                <div class="section-header">
+                    <div>
+                        <h2>🌲 Mi Vivero Digital</h2>
+                        <p class="section-subtitle">Cuida tus árboles para subirlos de nivel y prevenir el deterioro por desatención.</p>
+                    </div>
+                    <button id="btnOpenPlantModal" class="btn btn-primary" type="button">+ Plantar Nuevo Árbol</button>
+                </div>
+
+                <div class="decay-rule-box">
+                    ⚡ <strong>Regla de Salud y Deterioro:</strong> Cada 24 horas transcurridas sin cuidados, el árbol perderá <strong>-20 de salud</strong>. El temporizador de deterioro se <strong>reinicia completamente a 24 horas</strong> cada vez que le brindas un cuidado manual.
+                </div>
+
+                <!-- Grid de Tarjetas de Árboles -->
+                <div id="treesGrid" class="trees-grid">
+                    <p class="empty-state">Cargando tus árboles...</p>
+                </div>
+            </section>
+
+            <!-- COLUMNA DERECHA: TIENDA E INVENTARIO -->
+            <aside class="sidebar-grid">
+                
+                <!-- TIENDA DE ÍTEMS -->
+                <section class="card shop-card">
+                    <div class="section-header-compact">
+                        <h2>🛒 Tienda de Ítems</h2>
+                    </div>
+                    <p class="section-subtitle">Potenciadores estratégicos para restaurar salud, acelerar el crecimiento o reducir enfriamientos.</p>
+                    
+                    <div id="shopItemsGrid" class="shop-grid">
+                        <p class="empty-state">Cargando catálogo...</p>
+                    </div>
+                </section>
+
+                <!-- INVENTARIO DE JUGADOR -->
+                <section class="card inventory-card">
+                    <h2>🎒 Mi Inventario</h2>
+                    <p class="section-subtitle">Usa tus ítems comprados sobre tus árboles activos.</p>
+                    
+                    <div id="inventoryItemsGrid" class="inventory-grid">
+                        <p class="empty-state">Tu inventario está vacío. ¡Compra ítems en la tienda!</p>
+                    </div>
+                </section>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <!-- MODAL PLANTAR ÁRBOLES -->
+    <div id="plantModal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <h3>🌱 Plantar Nuevo Árbol</h3>
+            <p>Ingresa un nombre para tu árbol y selecciona la semilla que deseas usar:</p>
+            
+            <div class="form-group">
+                <label for="customTreeName">Nombre del Árbol</label>
+                <input type="text" id="customTreeName" placeholder="Ej. Mi Roble Robusto" required>
+            </div>
+
+            <div class="form-group">
+                <label for="seedTypeSelect">Tipo de Semilla</label>
+                <select id="seedTypeSelect" class="form-control">
+                    <option value="1">🪴 Semilla Básica (Requiere 5 cuidados/nivel)</option>
+                    <option value="2" id="optionSpecialSeed">⚡ Semilla Especial (Requiere solo 3 cuidados/nivel)</option>
+                </select>
+                <small id="specialSeedStockInfo" class="text-muted"></small>
+            </div>
+
+            <div class="modal-actions">
+                <button id="btnCancelPlant" class="btn btn-secondary" type="button">Cancelar</button>
+                <button id="btnConfirmPlant" class="btn btn-success" type="button">Plantar Ahora</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFICACIONES TOAST -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- MÓDULO JS ENTRADA PRINCIPAL -->
+    <script type="module" src="./js/main.js"></script>
+</body>
+</html>
