@@ -50,8 +50,8 @@ class ShopController extends Controller
             // Validar si el ítem está disponible para compra
             if (! $item->purchasable) {
                 return response()->json([
-                    'error' => 'Este ítem no está disponible para la compra.',
-                    'message' => 'Este ítem no está disponible para la compra.',
+                    'error' => 'Este item no esta disponible para la compra.',
+                    'message' => 'Este item no esta disponible para la compra.',
                 ], Response::HTTP_CONFLICT);
             }
 
@@ -97,7 +97,7 @@ class ShopController extends Controller
             $inventory->save();
 
             return response()->json([
-                'message' => '¡Compra realizada con éxito!',
+                'message' => '¡Compra realizada con exito!',
                 'user_coins' => $user->coins,
                 'purchase' => $purchase,
                 'inventory' => $inventory->load('item'),

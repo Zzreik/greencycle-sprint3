@@ -27,8 +27,8 @@ class ItemSeeder extends Seeder
         Item::firstOrCreate(
             ['id' => 2],
             [
-                'name' => 'Riego Automático',
-                'description' => 'Mantiene la salud al máximo y aplica cuidados automáticos durante 6 horas.',
+                'name' => 'Riego Automatico',
+                'description' => 'Mantiene la salud al maximo y aplica cuidados automaticos durante 6 horas.',
                 'price' => 8,
                 'effect_type' => 'AUTO_WATER',
                 'duration' => 360,
@@ -40,7 +40,7 @@ class ItemSeeder extends Seeder
             ['id' => 3],
             [
                 'name' => 'Semilla Especial',
-                'description' => 'Permite plantar un árbol especial que sube de nivel con solo 3 cuidados y otorga 7 monedas.',
+                'description' => 'Permite plantar un arbol especial que sube de nivel con solo 3 cuidados y otorga 7 monedas.',
                 'price' => 15,
                 'effect_type' => 'SEED',
                 'duration' => null,

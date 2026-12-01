@@ -40,7 +40,7 @@ class TreeController extends Controller
 
     public function show(Request $request, Tree $tree)
     {
-        abort_unless($tree->user_id === $request->user()->id, Response::HTTP_FORBIDDEN, 'Este árbol no te pertenece.');
+        abort_unless($tree->user_id === $request->user()->id, Response::HTTP_FORBIDDEN, 'Este arbol no te pertenece.');
 
         return new TreeResource($tree);
     }
@@ -54,7 +54,7 @@ class TreeController extends Controller
             // 1. Autorización: Verificar propiedad del recurso
             if ($tree->user_id !== $request->user()->id) {
                 return response()->json([
-                    'message' => 'Este árbol no te pertenece.',
+                    'message' => 'Este arbol no te pertenece.',
                 ], Response::HTTP_FORBIDDEN);
             }
 
@@ -62,16 +62,16 @@ class TreeController extends Controller
             $status = strtoupper($tree->status);
             if (in_array($status, ['DEAD', 'MATURE'])) {
                 return response()->json([
-                    'error' => "El árbol no puede recibir más cuidados porque su estado es {$status}.",
-                    'message' => "El árbol no puede recibir más cuidados porque su estado es {$status}.",
+                    'error' => "El arbol no puede recibir mas cuidados porque su estado es {$status}.",
+                    'message' => "El arbol no puede recibir mas cuidados porque su estado es {$status}.",
                 ], Response::HTTP_CONFLICT);
             }
 
             // 3. Validación de Cooldown en Servidor
             if ($tree->next_care_at && now()->lt($tree->next_care_at)) {
                 return response()->json([
-                    'error' => 'El árbol se encuentra en período de enfriamiento.',
-                    'message' => 'El árbol se encuentra en período de enfriamiento.',
+                    'error' => 'El arbol se encuentra en periodo de enfriamiento.',
+                    'message' => 'El arbol se encuentra en periodo de enfriamiento.',
                     'next_care_at' => $tree->next_care_at->toISOString(),
                 ], Response::HTTP_CONFLICT);
             }
@@ -99,7 +99,7 @@ class TreeController extends Controller
 
             // 5. Respuesta JSON Unificada según el contrato oficial
             return response()->json([
-                'message' => 'Cuidado aplicado con éxito',
+                'message' => 'Cuidado aplicado con exito',
                 'tree' => new TreeResource($tree),
             ], Response::HTTP_OK);
         });
@@ -115,15 +115,15 @@ class TreeController extends Controller
             // 2. Validar propiedad del árbol
             if ($tree->user_id !== $user->id) {
                 return response()->json([
-                    'message' => 'Este árbol no te pertenece.',
+                    'message' => 'Este arbol no te pertenece.',
                 ], Response::HTTP_FORBIDDEN);
             }
 
             // 3. Validar estado (Solo MATURE puede cosecharse)
             if (strtoupper($tree->status) !== 'MATURE') {
                 return response()->json([
-                    'error' => 'Solo se pueden cosechar árboles maduros (MATURE).',
-                    'message' => 'Solo se pueden cosechar árboles maduros (MATURE).',
+                    'error' => 'Solo se pueden cosechar arboles maduros (MATURE).',
+                    'message' => 'Solo se pueden cosechar arboles maduros (MATURE).',
                 ], Response::HTTP_CONFLICT);
             }
 
@@ -140,7 +140,7 @@ class TreeController extends Controller
 
             // 7. Respuesta JSON unificada
             return response()->json([
-                'message' => '¡Árbol cosechado con éxito!',
+                'message' => '¡Arbol cosechado con exito!',
                 'coins_gained' => $reward,
                 'user_coins' => $user->coins,
                 'tree' => new TreeResource($tree),
