@@ -66,8 +66,8 @@ class InventoryController extends Controller
 
             if (! $inventory || $inventory->quantity < 1) {
                 return response()->json([
-                    'error' => 'No tienes este ítem en tu inventario o tu cantidad es 0.',
-                    'message' => 'No tienes este ítem en tu inventario o tu cantidad es 0.',
+                    'error' => 'No tienes este item en tu inventario o tu cantidad es 0.',
+                    'message' => 'No tienes este item en tu inventario o tu cantidad es 0.',
                 ], Response::HTTP_CONFLICT);
             }
 
@@ -78,14 +78,14 @@ class InventoryController extends Controller
 
             if ($tree->user_id !== $user->id) {
                 return response()->json([
-                    'message' => 'Este árbol no te pertenece.',
+                    'message' => 'Este arbol no te pertenece.',
                 ], Response::HTTP_FORBIDDEN);
             }
 
             if (strtoupper($tree->status) !== 'ACTIVE') {
                 return response()->json([
-                    'error' => 'Solo puedes usar ítems en árboles activos (ACTIVE).',
-                    'message' => 'Solo puedes usar ítems en árboles activos (ACTIVE).',
+                    'error' => 'Solo puedes usar items en arboles activos (ACTIVE).',
+                    'message' => 'Solo puedes usar items en arboles activos (ACTIVE).',
                 ], Response::HTTP_CONFLICT);
             }
 

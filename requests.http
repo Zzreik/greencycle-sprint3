@@ -1,0 +1,128 @@
+@baseUrl = https://greencycle-sprint3.onrender.com/api
+@rootUrl = https://greencycle-sprint3.onrender.com
+@token = 1|SCZiRtOZCH6yKEiuR3a4m1fauKsT08JZDxlCxcOgadf0b30d
+
+### 1. Registro de Usuario [POST /api/register] -> Esperado: 201 Created
+POST {{baseUrl}}/register
+Accept: application/json
+Content-Type: application/json
+
+{
+  "name": "Sebastian Vasquez",
+  "email": "sebas.evaluacionn@example.com",
+  "password": "password123"
+}
+
+###
+
+### 2. Inicio de Sesion (Login) [POST /api/login] -> Esperado: 200 OK
+POST {{baseUrl}}/login
+Accept: application/json
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "password"
+}
+
+###
+
+### 3. Cierre de Sesion (Logout) [POST /api/logout] -> Esperado: 200 OK
+POST {{baseUrl}}/logout
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{}
+
+###
+
+### 4. Listar Arboles del Vivero Propio [GET /api/trees] -> Esperado: 200 OK
+GET {{baseUrl}}/trees
+Accept: application/json
+Authorization: Bearer {{token}}
+
+###
+
+### 5. Plantar Nuevo Arbol [POST /api/trees] -> Esperado: 201 Created
+POST {{baseUrl}}/trees
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "seed_type_id": 2,
+  "name": "Mi Roble Favorito"
+}
+
+###
+
+### 6. Consultar Detalle de un Arbol [GET /api/trees/{tree}] -> Esperado: 200 OK
+GET {{baseUrl}}/trees/1
+Accept: application/json
+Authorization: Bearer {{token}}
+
+###
+
+### 7. Aplicar Cuidado Manual a un Arbol [POST /api/trees/{tree}/care] -> Esperado: 200 OK
+POST {{baseUrl}}/trees/1/care
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{}
+
+###
+
+### 8. Cosechar Arbol Maduro [POST /api/trees/{tree}/harvest] -> Esperado: 200 OK
+POST {{baseUrl}}/trees/4/harvest
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{}
+
+###
+
+### 9. Consultar Catalogo de la Tienda [GET /api/shop/items] -> Esperado: 200 OK
+GET {{baseUrl}}/shop/items
+Accept: application/json
+Authorization: Bearer {{token}}
+
+###
+
+### 10. Comprar Item en la Tienda [POST /api/shop/buy] -> Esperado: 200 OK
+POST {{baseUrl}}/shop/buy
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "item_id": 1,
+  "quantity": 1
+}
+
+###
+
+### 11. Consultar Inventario del Usuario [GET /api/inventory] -> Esperado: 200 OK
+GET {{baseUrl}}/inventory
+Accept: application/json
+Authorization: Bearer {{token}}
+
+###
+
+### 12. Usar Item del Inventario sobre un Arbol [POST /api/inventory/{item}/use] -> Esperado: 200 OK
+POST {{baseUrl}}/inventory/1/use
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "tree_id": 1
+}
+
+###
+
+### 13. Health Check del Servidor [GET /up] -> Esperado: 200 OK
+GET {{rootUrl}}/up
+Accept: application/json
